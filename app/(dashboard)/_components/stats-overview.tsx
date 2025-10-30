@@ -16,17 +16,17 @@ export function StatsOverview() {
 
         const trendColor =
           stat.trend === "up"
-            ? "text-green-600"
+            ? "text-emerald-600"
             : stat.trend === "down"
-            ? "text-red-600"
-            : "text-zinc-500";
+            ? "text-rose-600"
+            : "text-gray-500";
 
         const bgColor =
           stat.trend === "up"
-            ? "bg-green-50"
+            ? "bg-emerald-50 border-emerald-200"
             : stat.trend === "down"
-            ? "bg-red-50"
-            : "bg-zinc-50";
+            ? "bg-rose-50 border-rose-200"
+            : "bg-gray-50 border-gray-200";
 
         // Format value based on label
         const formattedValue = stat.label.includes("Revenue")
@@ -34,20 +34,23 @@ export function StatsOverview() {
           : stat.value.toLocaleString();
 
         return (
-          <Card key={stat.label}>
-            <CardContent className="p-6">
-              <div className="flex flex-col gap-1">
-                <span className="text-sm text-muted-foreground">
+          <Card key={stat.label} className="overflow-hidden relative group">
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <CardContent className="p-6 relative z-10">
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
                   {stat.label}
                 </span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold">{formattedValue}</span>
-                  <div
-                    className={`flex items-center gap-1 text-xs font-medium ${trendColor} ${bgColor} rounded-full px-2 py-1`}
-                  >
-                    <Icon className="h-3 w-3" />
-                    {formatPercentage(Math.abs(stat.change))}
-                  </div>
+                  <span className="text-3xl font-bold bg-gradient-to-br from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                    {formattedValue}
+                  </span>
+                </div>
+                <div
+                  className={`flex items-center gap-1 text-xs font-semibold ${trendColor} ${bgColor} rounded-lg px-2.5 py-1.5 w-fit border`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {formatPercentage(Math.abs(stat.change))}
                 </div>
               </div>
             </CardContent>

@@ -9,7 +9,6 @@ const stats = [
     change: "+12.5%",
     trend: "up" as const,
     icon: Target,
-    color: "indigo",
   },
   {
     label: "Average Score",
@@ -17,7 +16,6 @@ const stats = [
     change: "+3.2%",
     trend: "up" as const,
     icon: TrendingUp,
-    color: "purple",
   },
   {
     label: "Completion Rate",
@@ -25,7 +23,6 @@ const stats = [
     change: "-2.1%",
     trend: "down" as const,
     icon: Users,
-    color: "blue",
   },
   {
     label: "Avg. Time",
@@ -33,16 +30,8 @@ const stats = [
     change: "+0.5%",
     trend: "up" as const,
     icon: Clock,
-    color: "cyan",
   },
 ];
-
-const colorClasses = {
-  indigo: "from-indigo-500 to-indigo-600",
-  purple: "from-purple-500 to-purple-600",
-  blue: "from-blue-500 to-blue-600",
-  cyan: "from-cyan-500 to-cyan-600",
-};
 
 export function AnalyticsOverview() {
   return (
@@ -51,22 +40,17 @@ export function AnalyticsOverview() {
         const Icon = stat.icon;
         const TrendIcon = stat.trend === "up" ? ArrowUp : ArrowDown;
         const trendColor =
-          stat.trend === "up" ? "text-emerald-700 bg-emerald-50" : "text-rose-700 bg-rose-50";
+          stat.trend === "up" ? "text-emerald-700 bg-emerald-50/80" : "text-rose-700 bg-rose-50/80";
 
         return (
-          <Card key={stat.label} className="relative overflow-hidden group hover:shadow-lg transition-shadow">
-            {/* Gradient accent line */}
-            <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${colorClasses[stat.color as keyof typeof colorClasses]}`} />
-
-            <CardContent className="p-6 pt-7">
+          <Card key={stat.label} className="group hover:shadow-md transition-shadow bg-white">
+            <CardContent className="p-6">
               <div className="flex items-start justify-between mb-4">
-                <div
-                  className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${colorClasses[stat.color as keyof typeof colorClasses]} flex items-center justify-center shadow-lg`}
-                >
-                  <Icon className="h-6 w-6 text-white" />
+                <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center group-hover:bg-gray-200 transition-colors">
+                  <Icon className="h-5 w-5 text-gray-700" />
                 </div>
-                <div className={`flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg ${trendColor}`}>
-                  <TrendIcon className="h-3.5 w-3.5" />
+                <div className={`flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-md ${trendColor}`}>
+                  <TrendIcon className="h-3 w-3" />
                   {stat.change}
                 </div>
               </div>

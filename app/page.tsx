@@ -8,9 +8,11 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">
+      <div className="space-y-1">
+        <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 bg-clip-text text-transparent">
+          Dashboard
+        </h1>
+        <p className="text-gray-600 text-lg">
           Welcome back! Here's what's happening with your assessments.
         </p>
       </div>

@@ -23,7 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
-        <div className="flex min-h-screen bg-zinc-50">
+        <div className="flex min-h-screen bg-gradient-to-br from-gray-50 via-purple-50/30 to-gray-50">
           {/* Sidebar */}
           <DashboardNav />
 
@@ -33,7 +33,7 @@ export default function RootLayout({
             <DashboardHeader />
 
             {/* Page Content */}
-            <main className="flex-1 p-6">{children}</main>
+            <main className="flex-1 p-6 overflow-auto">{children}</main>
           </div>
         </div>
       </body>
